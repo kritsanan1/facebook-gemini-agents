@@ -1,0 +1,28 @@
+{
+  "name": "facebook-gemini-agents",
+  "version": "1.0.0",
+  "description": "Gemini AI agents for Facebook page management",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "deploy:prod": "npm run build && wrangler pages deploy dist --project-name facebook-gemini-agents",
+    "preview": "wrangler pages dev dist",
+    "dev:sandbox": "wrangler pages dev dist --ip 0.0.0.0 --port 3000",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "@google/generative-ai": "^0.21.0",
+    "crewai": "^0.30.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "@hono/vite-cloudflare-pages": "^0.4.2",
+    "vite": "^6.0.0",
+    "wrangler": "^3.95.0",
+    "typescript": "^5.0.0"
+  }
+}
